@@ -1544,6 +1544,57 @@
         "loading": "Cargando..."
       }
     },
+    "taxCalculator": {
+      "title": "Calculadora fiscal",
+      "description": "Calcula la desgravación fiscal de tu donación",
+      "hero": {
+        "title": "Maximiza tu ahorro fiscal y aprovecha tus beneficios.",
+        "description": "Implicándote y comprometiéndote con proyectos en Goteo desgravas entre un 35% y un 80% del importe de tu donación"
+      },
+      "calculator": {
+        "title": "Calcula tu ahorro en impuestos",
+        "amountLabel": "Aportación",
+        "personTypeLabel": "Tipo de persona",
+        "personTypes": {
+          "physical": "Persona física",
+          "legal": "Persona jurídica"
+        },
+        "result": {
+          "title": "Si aportas {{amount}} hacienda te devuelve*:",
+          "realCost": "Tu gasto real será de {{cost}}",
+          "disclaimerLabel": "* Importante:",
+          "disclaimer": "Esta mejora fiscal no aplica fuera de España, ni tampoco al País Vasco ni a Navarra, que mantienen una deducción del 30% y del 25% respectivamente del total aportado."
+        }
+      },
+      "lawChanges": {
+        "title": "Cambios en la ley desde el 1 de enero de 2024.",
+        "description": "Hasta ahora lo que aportas a entidades benéficas y similares como lo son <a href=\"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-2195\" target=\"_blank\">Fundación Platoniq</a> (gestora de goteo.org) desgrava según muestra la calculadora que facilitamos. Artículo 19 (Deducción de la cuota del Impuesto sobre la Renta de las Personas Físicas) de la ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo. Serán las aportaciones realizadas a partir del 1 de enero de 2024 las que se beneficien de la elevación de 150€ a 250€ la base sobre la que se puede deducir el 80% de la donación del IRPF y por el resto habrá un 40% de deducción (en lugar del 35% vigente). En el caso de personas jurídicas, las deducciones en el impuesto sobre sociedades también pasan del 35 al 40%."
+      },
+      "recurring": {
+        "title": "Repite con Goteo por 3 años.",
+        "description": "En ambos casos, para premiar el mecenazgo sostenido, la deducción aumenta al 45% en el caso de personas físicas y al 50% para las personas jurídicas (ambos ahora al 40%) si, en los dos años anteriores, se ha realizado la donación a la misma entidad al menos por el mismo importe."
+      },
+      "testimonials": {
+        "title": "Tu apoyo financia iniciativas como:",
+        "items": {
+          "infinit": {
+            "name": "Didacfb",
+            "project": "INFINIT Loop",
+            "quote": "Nos ha permitido obtener ingresos, nuevas oportunidades de formación para la inserción laboral y mucho impacto mediático"
+          },
+          "oligopoly": {
+            "name": "Plataforma por un Nuevo Modelo Energético",
+            "project": "#OligopolyOFF",
+            "quote": "Para lograr financiación sin comprometernos con intereses políticos o empresariales recurrimos a Goteo y en una semana logramos los recursos para el docureportaje"
+          },
+          "llamas": {
+            "name": "Civio",
+            "project": "España en llamas",
+            "quote": "Gracias al crowdfunding pudimos tratar con mayor profundidad datos que estaban dispersos por diversos organismos y tener una visión más próxima a la realidad"
+          }
+        }
+      }
+    },
     "admin": {
       "newsletter": {
         "title": "Boletín",
