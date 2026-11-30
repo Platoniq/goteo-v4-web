@@ -1,0 +1,13 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import App from "../../layouts/App.svelte";
+import TaxCalculator from "../../components/taxCalculator/TaxCalculator.svelte";
+
+const { t, lang } = Astro.locals;
+---
+
+<Layout title={t("pages.taxCalculator.title")} description={t("pages.taxCalculator.description")}>
+    <App client:load locale={lang}>
+        <TaxCalculator client:load />
+    </App>
+</Layout>
