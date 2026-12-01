@@ -33,7 +33,7 @@ import * as US from "stdnum/lib/esm/us";
 
 import type { Validator } from "stdnum/lib/esm/types";
 
-type OwnerType = "individual" | "organization";
+export type OwnerType = "individual" | "organization";
 
 // Subset of stdnum's personValidators/entityValidators, deep-imported per country to keep
 // the client bundle small. Covers the EU plus a few extra countries; add one here when needed.
@@ -74,6 +74,68 @@ const validators: Record<string, Partial<Record<OwnerType, Validator[]>>> = {
     MX: { individual: [MX.curp, MX.rfc], organization: [MX.rfc] },
     US: { individual: [US.ssn], organization: [US.ein] },
 };
+
+const ES_INDIVIDUAL_LETTERS = "KLMXYZ";
+const ES_ORGANIZATION_LETTERS = "ABCDEFGHJNPQRSUVW";
+
+function compactTaxId(value: string) {
+    const compact = value.toUpperCase().replace(/[\s\-./]/g, "");
+
+    return compact.startsWith("ES") && compact.length > 2 ? compact.slice(2) : compact;
+}
+
+function inferSpanishOwnerType(value: string): OwnerType | undefined {
+    const first = compactTaxId(value)[0];
+
+    if (!first) {
+        return undefined;
+    }
+
+    if (/[0-9]/.test(first) || ES_INDIVIDUAL_LETTERS.includes(first)) {
+        return "individual";
+    }
+
+    if (ES_ORGANIZATION_LETTERS.includes(first)) {
+        return "organization";
+    }
+
+    return undefined;
+}
+
+function inferOwnerTypeFromValidators(country: string, value: string): OwnerType | undefined {
+    const set = validators[country];
+
+    if (!set) {
+        return undefined;
+    }
+
+    const results = [...new Set([...(set.individual ?? []), ...(set.organization ?? [])])].flatMap(
+        (validator) => {
+            const result = validator.validate(value);
+
+            return result.isValid ? [result] : [];
+        },
+    );
+
+    const individual = results.some((result) => result.isIndividual && !result.isCompany);
+    const organization = results.some((result) => result.isCompany && !result.isIndividual);
+
+    if (individual !== organization) {
+        return individual ? "individual" : "organization";
+    }
+
+    return undefined;
+}
+
+export function inferTaxIdOwnerType(country: string, value: string): OwnerType | undefined {
+    if (!value.trim()) {
+        return undefined;
+    }
+
+    const code = country.toUpperCase();
+
+    return code === "ES" ? inferSpanishOwnerType(value) : inferOwnerTypeFromValidators(code, value);
+}
 
 /**
  * Checks a tax id against the known formats for the issuing country and owner type.
