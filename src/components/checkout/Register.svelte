@@ -6,6 +6,7 @@
     import { locale, t } from "../../i18n/store";
     import { getDefaultCountry } from "../../utils/consts";
     import { useFormDraft, restoreFields } from "../../utils/forms/useFormDraft.svelte";
+    import { inferTaxIdOwnerType } from "../../utils/taxId";
     import { getValidationParams } from "../../utils/validation";
     import { zRegisterForm } from "../../validation/registerValidation";
     import Spinner from "../icons/status/Spinner.svelte";
@@ -117,6 +118,22 @@
 
         showTaxIdField = restored.showTaxIdField ?? false;
         acceptTerms = restored.acceptTerms ?? false;
+    }
+
+    function syncTypeWithTaxId() {
+        if (form.taxId.replace(/[\s\-./]/g, "").length < 9) {
+            return;
+        }
+
+        const inferred = inferTaxIdOwnerType(form.taxIdCountry, form.taxId);
+
+        if (inferred && inferred !== form.type) {
+            form.type = inferred;
+        }
+
+        if (inferred === "individual") {
+            showTaxIdField = true;
+        }
     }
 
     function validate(field: FieldName) {
@@ -278,7 +295,10 @@
             class="h-14"
             labelText={$t("pages.checkout.register.form.taxIdCountry")}
             helperText={$t("pages.checkout.register.form.taxIdCountryHelper")}
-            onChange={() => validate("taxId")}
+            onChange={() => {
+                syncTypeWithTaxId();
+                validate("taxId");
+            }}
             disabled={isSubmitting}
         >
             {#each countries as { code, name } (code)}
@@ -293,7 +313,10 @@
             error={getValidationMessage("taxId")}
             class="h-14"
             bind:value={form.taxId}
-            onInput={() => validate("taxId")}
+            onInput={() => {
+                syncTypeWithTaxId();
+                validate("taxId");
+            }}
             disabled={isSubmitting}
             required
         />

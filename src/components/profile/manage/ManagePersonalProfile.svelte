@@ -25,6 +25,7 @@
     import { useFormDraft, restoreFields } from "../../../utils/forms/useFormDraft.svelte";
     import { normalizeForMatch } from "../../../utils/highlights";
     import { type SocialNetwork } from "../../../utils/socialLinks";
+    import { inferTaxIdLegalForm, inferTaxIdOwnerType } from "../../../utils/taxId";
     import { getTerritoryDisplayName, UNKNOWN_COUNTRY_CODE } from "../../../utils/territory";
     import { trackChanges } from "../../../utils/trackChanges.svelte";
     import {
@@ -127,6 +128,7 @@
     // Picking and clearing both write `selected`; the tax id rules depend on the country.
     function setCountry(picked: DropdownOption[]) {
         form.country = picked[0]?.id ?? "";
+        syncTypeWithTaxId();
         validate("taxId");
     }
 
@@ -176,6 +178,26 @@
         form.country = territory.country ?? form.country;
         form.subLvl1 = territory.subLvl1 ?? "";
         form.subLvl2 = territory.subLvl2 ?? "";
+    }
+
+    function syncTypeWithTaxId() {
+        if (!form.country || form.taxId.replace(/[\s\-./]/g, "").length < 9) {
+            return;
+        }
+
+        const inferred = inferTaxIdOwnerType(form.country, form.taxId);
+
+        if (inferred && inferred !== form.type) {
+            form.type = inferred;
+        }
+
+        if (form.type === "organization" && !form.legalForm) {
+            const legalForm = inferTaxIdLegalForm(form.country, form.taxId);
+
+            if (legalForm) {
+                form.legalForm = legalForm;
+            }
+        }
     }
 
     function validate(field: FieldName) {
@@ -453,7 +475,10 @@
                 labelText={$t("pages.me.manage.info.taxId")}
                 error={getValidationMessage("taxId")}
                 class="h-14"
-                onInput={() => validate("taxId")}
+                onInput={() => {
+                    syncTypeWithTaxId();
+                    validate("taxId");
+                }}
                 disabled={isSubmitting}
                 required={form.type === "organization"}
             />
