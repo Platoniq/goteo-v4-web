@@ -31,9 +31,11 @@ import * as SI from "stdnum/lib/esm/si";
 import * as SK from "stdnum/lib/esm/sk";
 import * as US from "stdnum/lib/esm/us";
 
+import type { Organization } from "../openapi/client/types.gen";
 import type { Validator } from "stdnum/lib/esm/types";
 
 export type OwnerType = "individual" | "organization";
+export type LegalForm = NonNullable<Organization["legalForm"]>;
 
 // Subset of stdnum's personValidators/entityValidators, deep-imported per country to keep
 // the client bundle small. Covers the EU plus a few extra countries; add one here when needed.
@@ -135,6 +137,30 @@ export function inferTaxIdOwnerType(country: string, value: string): OwnerType |
     const code = country.toUpperCase();
 
     return code === "ES" ? inferSpanishOwnerType(value) : inferOwnerTypeFromValidators(code, value);
+}
+
+const ES_LEGAL_FORMS: Record<string, LegalForm[]> = {
+    B: ["company"],
+    F: ["cooperative"],
+    G: ["association", "foundation"],
+};
+
+export function inferTaxIdLegalForms(country: string, value: string): LegalForm[] {
+    if (country.toUpperCase() !== "ES") {
+        return [];
+    }
+
+    if (inferTaxIdOwnerType(country, value) !== "organization") {
+        return [];
+    }
+
+    return ES_LEGAL_FORMS[compactTaxId(value)[0]] ?? [];
+}
+
+export function inferTaxIdLegalForm(country: string, value: string): LegalForm | undefined {
+    const [form, ...others] = inferTaxIdLegalForms(country, value);
+
+    return others.length === 0 ? form : undefined;
 }
 
 /**

@@ -25,7 +25,7 @@
     import { useFormDraft, restoreFields } from "../../../utils/forms/useFormDraft.svelte";
     import { normalizeForMatch } from "../../../utils/highlights";
     import { type SocialNetwork } from "../../../utils/socialLinks";
-    import { inferTaxIdOwnerType } from "../../../utils/taxId";
+    import { inferTaxIdLegalForm, inferTaxIdOwnerType } from "../../../utils/taxId";
     import { getTerritoryDisplayName, UNKNOWN_COUNTRY_CODE } from "../../../utils/territory";
     import { trackChanges } from "../../../utils/trackChanges.svelte";
     import {
@@ -189,6 +189,14 @@
 
         if (inferred && inferred !== form.type) {
             form.type = inferred;
+        }
+
+        if (form.type === "organization" && !form.legalForm) {
+            const legalForm = inferTaxIdLegalForm(form.country, form.taxId);
+
+            if (legalForm) {
+                form.legalForm = legalForm;
+            }
         }
     }
 
