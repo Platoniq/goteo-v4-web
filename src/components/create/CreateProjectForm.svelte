@@ -29,12 +29,14 @@
     import BaseCard from "../library/cards/BaseCard.svelte";
     import Toast from "../library/feedback/Toast.svelte";
     import CategorySelect from "../library/inputs/CategorySelect.svelte";
+    import Checkbox from "../library/inputs/Checkbox.svelte";
     import DateInput from "../library/inputs/DateInput.svelte";
     import TerritoryInput from "../library/inputs/TerritoryInput.svelte";
     import TextArea from "../library/inputs/TextArea.svelte";
     import TextInput from "../library/inputs/TextInput.svelte";
     import Tag from "../library/tags/Tag.svelte";
     import Title from "../library/typography/Title.svelte";
+    import Thtml from "../library/typography/Thtml.svelte";
     import TerritoryTag from "../project/TerritoryTag.svelte";
 
     import type z from "zod";
@@ -55,6 +57,9 @@
     let showError = $state(false);
     let selectedCategories = $state<Category[]>([]);
     let selectedThemes = $state<Theme[]>([]);
+
+    let acceptPromoterTerms = $state(false);
+    let termsError = $state("");
 
     let titleSection: HTMLElement | undefined = $state();
     let subtitleSection: HTMLElement | undefined = $state();
@@ -85,6 +90,7 @@
         territory: form.territory,
         territoryQuery,
         release: form.calendar?.release,
+        acceptPromoterTerms,
     }));
 
     if (restored) {
@@ -100,6 +106,7 @@
         form.themes = themesIri(themeIds);
 
         territoryQuery = restored.territoryQuery ?? "";
+        acceptPromoterTerms = restored.acceptPromoterTerms ?? false;
 
         if (restored.release) {
             form.calendar = { release: restored.release };
@@ -270,6 +277,7 @@
     async function submit() {
         validation = {};
         showError = false;
+        termsError = "";
 
         const result = zCreateProjectForm.safeParse(form);
 
@@ -293,7 +301,11 @@
             ];
         }
 
-        if (Object.values(validation).some((issues) => issues?.length)) {
+        if (!acceptPromoterTerms) {
+            termsError = $t("pages.project.create.validation.termsRequired");
+        }
+
+        if (Object.values(validation).some((issues) => issues?.length) || !acceptPromoterTerms) {
             focusFirstInvalidField();
 
             throw new Error("Invalid project form");
@@ -422,6 +434,22 @@
                 onInput={handleRelease}
                 error={getValidationMessage("calendar")}
             />
+        </div>
+        <div class="flex flex-col gap-2">
+            <Checkbox id="promoter-terms" bind:checked={acceptPromoterTerms} required>
+                <span class="text-content inline text-base leading-6 font-normal">
+                    <Thtml
+                        key="pages.project.create.terms.acceptance"
+                        vars={{
+                            link: `<a href="/promoter-terms" class="inline text-secondary underline font-bold hover:opacity-80">`,
+                            _link: "</a>",
+                        }}
+                    />
+                </span>
+            </Checkbox>
+            {#if termsError}
+                <p class="text-sm text-red-600">{termsError}</p>
+            {/if}
         </div>
         <ActionableButton type="submit" action={submit} bind:state={submitState} class="w-fit">
             {$t("pages.project.create.submit")}

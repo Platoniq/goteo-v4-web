@@ -379,7 +379,7 @@
         <div class="flex items-center gap-2">
             <Checkbox bind:checked={termsAccepted}>
                 <span class="text-secondary">
-                    <a href="/src/pages/[...locale]/about/legal/terms" class="underline"
+                    <a href="/promoter-terms" class="underline"
                         >{$t("pages.project.create.terms.label")}</a
                     >
                 </span>

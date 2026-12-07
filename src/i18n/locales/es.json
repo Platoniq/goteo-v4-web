@@ -1150,7 +1150,9 @@
           "label": "Fecha de salida aproximada"
         },
         "terms": {
-          "label": "Acepto las condiciones del impulsor y las bases de la convocatoria"
+          "label": "Acepto las condiciones del impulsor y las bases de la convocatoria",
+          "title": "Condiciones de alta como impulsor",
+          "acceptance": "Acepto las {{ link }}condiciones generales de alta como impulsor{{ _link }} y las bases de la convocatoria"
         },
         "submit": "Crear proyecto",
         "submitting": "Enviando…",
@@ -1162,7 +1164,8 @@
           "territoryMissing": "Debes especificar un lugar.",
           "releaseMissing": "Debes especificar una fecha de salida aproximada",
           "titleInUse": "Ya existe un proyecto con este título.",
-          "subtitleMissing": "Debes añadir una breve descripción del proyecto."
+          "subtitleMissing": "Debes añadir una breve descripción del proyecto.",
+          "termsRequired": "Debes aceptar las condiciones del impulsor para continuar"
         }
       },
       "view": {
