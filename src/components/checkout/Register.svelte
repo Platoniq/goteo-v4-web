@@ -69,6 +69,7 @@
 
     let showTaxIdField = $state(false);
     let acceptTerms = $state(false);
+    let acceptConditions = $state(false);
     let isSubmitting = $state(false);
 
     let subtitle = $derived(
@@ -102,6 +103,7 @@
         taxIdCountry: form.taxIdCountry,
         showTaxIdField,
         acceptTerms,
+        acceptConditions,
     }));
 
     if (restored) {
@@ -117,6 +119,7 @@
 
         showTaxIdField = restored.showTaxIdField ?? false;
         acceptTerms = restored.acceptTerms ?? false;
+        acceptConditions = restored.acceptConditions ?? false;
     }
 
     function validate(field: FieldName) {
@@ -206,7 +209,7 @@
             return;
         }
 
-        if (!acceptTerms) {
+        if (!acceptConditions || !acceptTerms) {
             formError = $t("pages.checkout.register.error.requireTerms");
             showFormToast = true;
             return;
@@ -468,12 +471,29 @@
         </div>
 
         <div class="flex max-w-121 flex-initial flex-col items-start gap-5 self-stretch">
+            <Checkbox
+                id="general-conditions"
+                bind:checked={acceptConditions}
+                disabled={isSubmitting}
+                required
+            >
+                <span class="text-content inline text-base leading-6 font-normal">
+                    <Thtml
+                        key="pages.checkout.login.form.termsCheckbox"
+                        vars={{
+                            link: `<a href="/terms" class="inline text-secondary underline font-bold hover:opacity-80">`,
+                            _link: "</a>",
+                        }}
+                    />
+                </span>
+            </Checkbox>
+
             <Checkbox id="policies" bind:checked={acceptTerms} disabled={isSubmitting} required>
                 <span class="text-content inline text-base leading-6 font-normal">
                     <Thtml
                         key="pages.checkout.register.form.policiesCheckbox"
                         vars={{
-                            terms: `<a href="/legal/terms" class="inline text-secondary underline font-bold hover:opacity-80">`,
+                            terms: `<a href="/terms" class="inline text-secondary underline font-bold hover:opacity-80">`,
                             _terms: "</a>",
                             privacy: `<a href="/legal/privacy" class="inline text-secondary underline font-bold hover:opacity-80">`,
                             _privacy: "</a>",

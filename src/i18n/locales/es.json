@@ -652,7 +652,7 @@
           "idHelper": "Email o nombre de usuario",
           "passwordPlaceholder": "TRUSTNO1",
           "passwordHelper": "Contraseña",
-          "termsCheckbox": "Acepto las {{ link }}condiciones legales{{ _link }}"
+          "termsCheckbox": "Acepto las {{ link }}condiciones generales de uso{{ _link }}"
         },
         "error": {
           "invalidCredentials": "Correo electrónico o contraseña inválidos.",

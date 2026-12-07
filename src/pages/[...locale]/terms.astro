@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import App from "../../layouts/App.svelte";
+import ReturnHeader from "../../components/library/buttons/ReturnHeader.svelte";
+import BodyText from "../../components/library/typography/BodyText.svelte";
+import Content from "../../../static/terms.md";
+
+const { t, lang } = Astro.locals;
+---
+
+<Layout title={t("common.footer.legal.termsOfUse")} description={t("pages.metadata.description")}>
+    <App client:load locale={lang}>
+        <ReturnHeader client:idle />
+
+        <BodyText>
+            <Content />
+        </BodyText>
+    </App>
+</Layout>

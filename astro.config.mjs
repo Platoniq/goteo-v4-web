@@ -55,6 +55,8 @@ const cacheableRoutes = {
     "/about": { maxAge: 3600, swr: 86400 },
     "/project/[idOrSlug]": { maxAge: 60, swr: 300, tags: ["projects"] },
     "/static/[fileName]": { maxAge: 3600, swr: 86400 },
+    "/terms": { maxAge: 3600, swr: 86400 },
+    "/promoter-terms": { maxAge: 3600, swr: 86400 },
     "/user/[idOrHandle]": { maxAge: 300, swr: 600, tags: ["users"] },
 };
 
