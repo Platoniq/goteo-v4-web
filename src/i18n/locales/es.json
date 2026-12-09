@@ -1316,6 +1316,16 @@
             "assign": "Asignar"
           },
           "search": "Busca usuario..."
+        },
+        "grantResolution": {
+          "download": "Descargar resolución de ayuda",
+          "downloading": "Generando resolución...",
+          "error": {
+            "title": "No se ha podido descargar la resolución",
+            "generic": "No se ha podido descargar la resolución. Inténtalo de nuevo.",
+            "unprocessable": "La resolución aún no está disponible. Comprueba que la campaña haya finalizado con éxito y que los datos fiscales del beneficiario estén completos.",
+            "unauthorized": "No tienes permiso para descargar esta resolución."
+          }
         }
       }
     },

@@ -2,6 +2,7 @@
     import { TableBodyCell } from "flowbite-svelte";
 
     import ClaimStatusModal, { CLAIM_STATUSES, type ClaimStatus } from "./ClaimStatusModal.svelte";
+    import GrantResolutionDownload from "./GrantResolutionDownload.svelte";
     import { locale, t } from "../../../i18n/store";
     import {
         apiProjectCollaborationCandidaciesGetCollection,
@@ -30,6 +31,7 @@
     import { formatCurrency } from "../../../utils/currencies";
     import { extractId } from "../../../utils/extractId";
     import { formatAddress } from "../../../utils/formatAddress";
+    import { isGrantResolutionAvailable } from "../../../utils/grantResolution";
     import { toCollectionItems } from "../../../utils/hydra";
     import ExportCsv from "../../admin/ExportCsv.svelte";
     import UnitIcon from "../../icons/UnitIcon.svelte";
@@ -230,6 +232,8 @@
         );
     });
 
+    const canDownloadGrantResolution = $derived(isGrantResolutionAvailable(project.status));
+
     const rewardByIri = $derived(Object.fromEntries(rewards.map((r) => [rewardIri(r.id), r])));
     const collaborationByIri = $derived(
         Object.fromEntries(collaborations.map((c) => [collaborationIri(c.id), c])),
@@ -262,9 +266,14 @@
                 <Title level={1} variant="headline" weight="bold">{project.title}</Title>
                 <p class="text-content">{$t("pages.project.manage.subtitle")}</p>
             </div>
-            <Button kind="secondary" href={`/project/${project.slug ?? project.id}/edit`}>
-                {$t("pages.project.manage.editProject")}
-            </Button>
+            <div class="flex flex-wrap gap-3">
+                {#if canDownloadGrantResolution}
+                    <GrantResolutionDownload {project} />
+                {/if}
+                <Button kind="secondary" href={`/project/${project.slug ?? project.id}/edit`}>
+                    {$t("pages.project.manage.editProject")}
+                </Button>
+            </div>
         </div>
     </section>
 
